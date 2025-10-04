@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านขายสีออนไลน์โดย [Your Name]</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <div class="logo">🎨 ColorShopTH</div>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าหลัก</a></li>
+                <li><a href="#products">สินค้าทั้งหมด</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+                <li><a href="cart.html">ตะกร้าสินค้า (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>จำหน่ายสีคุณภาพทุกประเภท</h1>
+        <p>พบกับสีทาบ้านและอุปกรณ์คุณภาพจากแบรนด์ชั้นนำ</p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <h2>สินค้าของเรา</h2>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="images/product1.jpg" alt="สี TOA" onerror="this.src='https://via.placeholder.com/200'">
+                <h3>สีทาบ้าน TOA สีด้าน</h3>
+                <p class="price">฿890/แกลลอน</p>
+                <button onclick="addToCart('สี TOA สีด้าน', 890)">เพิ่มลงตะกร้า</button>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="images/product2.jpg" alt="สี Nippon" onerror="this.src='https://via.placeholder.com/200'">
+                <h3>สีนิปปอน Vinilex</h3>
+                <p class="price">฿950/แกลลอน</p>
+                <button onclick="addToCart('สีนิปปอน Vinilex', 950)">เพิ่มลงตะกร้า</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="images/product3.jpg" alt="สี Jotun" onerror="this.src='https://via.placeholder.com/200'">
+                <h3>สีโจตัน Majesty</h3>
+                <p class="price">฿1,200/แกลลอน</p>
+                <button onclick="addToCart('สีโจตัน Majesty', 1200)">เพิ่มลงตะกร้า</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>ติดต่อเรา</h2>
+        <p>Email: contact@colorshop.th</p>
+        <p>โทร: 089-999-9999</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 ColorShopTH. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

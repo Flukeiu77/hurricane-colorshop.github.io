@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า - ColorShopTH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🎨 ColorShopTH</div>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าหลัก</a></li>
+                <li><a href="index.html#products">สินค้าทั้งหมด</a></li>
+                <li><a href="index.html#contact">ติดต่อเรา</a></li>
+                <li><a href="cart.html">ตะกร้าสินค้า (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="products">
+        <h2>ตะกร้าสินค้าของคุณ</h2>
+        <div id="cart-items">
+            <!-- JavaScript จะเพิ่มสินค้าที่นี่ -->
+        </div>
+        <div id="cart-total">
+            <h3>รวมทั้งหมด: <span id="total-price">0</span> บาท</h3>
+        </div>
+        <div id="checkout-section">
+            <h3>ขั้นตอนการสั่งซื้อ</h3>
+            <p>กรุณาติดต่อเราที่ Email: contact@colorshop.th หรือโทร: 089-999-9999</p>
+            <p>เพื่อ完成การสั่งซื้อหลังจากเพิ่มสินค้าในตะกร้าเรียบร้อยแล้ว</p>
+        </div>
+    </section>
+
+    <script>
+        // โหลดตะกร้าจาก localStorage
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartItems = document.getElementById('cart-items');
+        const totalPrice = document.getElementById('total-price');
+
+        // แสดงสินค้าในตะกร้า
+        function displayCart() {
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>ไม่มีสินค้าในตะกร้า</p>';
+                totalPrice.textContent = '0';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'product-card';
+                itemElement.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p>ราคา: ฿${item.price}</p>
+                    <p>จำนวน: ${item.quantity}</p>
+                    <p>รวม: ฿${itemTotal}</p>
+                    <button onclick="removeFromCart(${index})">ลบออก</button>
+                `;
+                cartItems.appendChild(itemElement);
+            });
+
+            totalPrice.textContent = total;
+        }
+
+        // Function ลบสินค้า
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+            updateCartCount();
+        }
+
+        // อัพเดทตัวเลขตะกร้า
+        function updateCartCount() {
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+            }
+        }
+
+        // โหลดตะกร้าเมื่อหน้าเว็บโหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCart();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
